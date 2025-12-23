@@ -1,0 +1,88 @@
+@use "/resources/scss/common/variables";
+
+.valid-insurance{
+    padding-top: 45px;
+
+    &__items{
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        max-width: 428px;
+    }
+
+    &__item{
+        background: #FFFFFF;
+        border-radius: 20px;
+        padding: 24px;
+
+        &-ttl{
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px;
+            cursor: pointer;
+
+            &.active{
+                span{
+                    transform: rotate(180deg);
+                }
+            }
+
+            h4{
+                margin-bottom: 0;
+            }
+            span{
+                transition: variables.$time;
+            }
+        }
+
+        &-content{
+            display: none;
+            padding-top: 20px;
+        }
+    }
+}
+
+
+.insurance-card{
+    border: 1px solid #93A1BD;
+    border-radius: 20px;
+    padding: 20px;
+
+    &__number{
+        border-bottom: 1px solid #93A1BD;
+        padding-bottom: 20px;
+        margin-bottom: 20px;
+    }
+    &__status{
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+    &__expiry{
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        color: variables.$AdditionalColorText;
+        gap: 27px;
+        text-align: right;
+    }
+}
+.download-btn{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 16px;
+    font-weight: 400;
+    text-decoration: underline;
+    text-decoration-style: dotted;
+    text-underline-offset: 24.5%;
+    text-decoration-thickness: 9%;
+    text-decoration-skip-ink: auto;
+    color: variables.$AdditionalColorText;
+    transition: variables.$time;
+
+    &:hover{
+        opacity: .7;
+    }
+}

@@ -1,0 +1,12 @@
+@use '/resources/scss/common/variables';
+@use "/resources/scss/common/mixins";
+
+.header{
+    background: #FFFFFF;
+    padding: 30px 0;
+}
+@media (max-width: 576px) {
+    .header{
+        padding: 18px 0;
+    }
+}

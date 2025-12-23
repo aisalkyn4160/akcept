@@ -1,0 +1,16 @@
+@font-face {
+    font-family: "Pragmatica";
+    src: local("Pragmatica"),
+    url("/resources/fonts/pragma.woff") format("woff");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Pragmatica";
+    src: local("Pragmatica Bold"),
+    url("/resources/fonts/pragmab.woff") format("woff");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}

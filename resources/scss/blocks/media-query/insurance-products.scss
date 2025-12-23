@@ -1,0 +1,14 @@
+@media (max-width: 992px) {
+    .insurance-products__list{
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+@media (max-width: 576px) {
+    .insurance-products{
+        margin: 40px 0;
+    }
+    .insurance-products__list{
+        grid-template-columns: repeat(1,1fr);
+        gap: 16px;
+    }
+}

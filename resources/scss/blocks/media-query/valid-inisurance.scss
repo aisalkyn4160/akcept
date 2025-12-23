@@ -1,0 +1,14 @@
+@media (max-width: 576px) {
+    .valid-insurance__item{
+        border-radius: 16px;
+    }
+    .insurance-card{
+        font-size: 14px;
+    }
+    .insurance-card__status{
+        align-items: flex-start;
+    }
+    .insurance-card__expiry{
+        gap: 5px;
+    }
+}

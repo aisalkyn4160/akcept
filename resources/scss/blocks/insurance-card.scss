@@ -1,0 +1,330 @@
+@use "/resources/scss/common/variables";
+
+.card{
+    padding: 112px 0;
+}
+.card-categories{
+    display: flex;
+    gap: 12px;
+    overflow: auto;
+    width: 100%;
+    padding-bottom: 12px;
+    margin-bottom: 24px;
+
+    &__item{
+        padding: 9px 12px;
+        border-radius: 4px;
+        background: #FFFFFF;
+        font-size: 12px;
+        font-weight: 400;
+        line-height: normal;
+        white-space: nowrap;
+
+        &.active{
+            background: variables.$AdditionalColorText;
+            color: #FFF;
+            font-weight: 700;
+        }
+    }
+
+    &::-webkit-scrollbar {
+        width: 4px;
+        height: 10px;
+    }
+
+
+    &::-webkit-scrollbar-track {
+        background: #F7F7F8;
+    }
+
+
+    &::-webkit-scrollbar-thumb {
+        background-color: #D3DAE8;
+
+
+    }
+
+}
+
+
+.card-body{
+    max-width: 476px;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #FFFFFF;
+    margin-bottom: 24px;
+
+    .form-check-input{
+        display: none;
+
+        &:checked~label{
+            background: #FAFAFA;
+
+            .tick{
+               transform: scale(1);
+            }
+        }
+    }
+
+    .form-check-label{
+        background: #FFFFFF;
+        padding: 20px;
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        transition: variables.$time;
+        cursor: pointer;
+
+        .tick{
+           transform: scale(0);
+            margin-left: auto;
+            transition: .5s ease-in-out;
+        }
+        svg{
+            flex-shrink: 0;
+        }
+
+        .card-details{
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            font-weight: 400;
+            font-size: 14px;
+            line-height: normal;
+            color: #64759A;
+
+            &__amount{
+                font-weight: 700;
+                color: variables.$MainColorText;
+            }
+        }
+    }
+}
+
+.insurance-conditions{
+    background: #FFFFFF;
+    border-radius: 20px;
+    padding: 24px;
+    margin-bottom: 24px;
+}
+.insurance-condition{
+    display: grid;
+    grid-template-columns: 256px 1fr;
+    gap: 54px;
+    font-size: 14px;
+    margin-bottom: 20px;
+
+    &__value{
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        .form-check{
+            width: max-content;
+            height: 32px;
+        }
+        .form-check-input{
+            display: none;
+
+            &:checked~label{
+                background: variables.$AdditionalColorText;
+                color: #FFF;
+            }
+        }
+        .form-check-label{
+            display: inline-block;
+            height: 100%;
+            background: #E8ECF4;
+            border-radius: 4px;
+            padding: 9px 12px;
+            font-size: 14px;
+            line-height: 100%;
+            color: variables.$AdditionalColorText;
+            cursor: pointer;
+            transition: variables.$time;
+        }
+    }
+}
+
+.insurance-risks,
+.insurance-payments,
+.insurance-card__bottom{
+    background: #FFFFFF;
+    border-radius: 20px;
+    padding: 24px;
+    margin-bottom: 24px;
+
+    ul{
+        list-style-type: disc;
+        font-size: 14px;
+        line-height: 140%;
+
+        li{
+            margin-bottom: 0;
+        }
+    }
+
+    p{
+        font-size: 14px;
+        line-height: 140%;
+    }
+
+    table{
+
+        tr{
+            font-size: 14px;
+            line-height: 130%;
+            display: flex;
+
+
+            td{
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 11px;
+                text-align: center;
+                flex: 1;
+                border: 1px solid #EAEAEA;
+
+                h4{
+                    display: none;
+                }
+
+                &:first-child{
+                    font-weight: 700;
+                }
+            }
+
+            &:first-child{
+                background: #EAEAEA;
+                font-weight: 700;
+            }
+        }
+    }
+}
+.insurance-risks{
+    &__details{
+        display: none;
+    }
+}
+.insurance-payments{
+    &__details{
+        display: none;
+        border-radius: 20px;
+        overflow: hidden;
+        border: 1px solid #EAEAEA;
+    }
+}
+.insurance-card__bottom{
+    p{
+        color: #7A797B;
+    }
+    a{
+        text-decoration: underline;
+        text-decoration-style: solid;
+        text-decoration-thickness: 0;
+        text-decoration-skip-ink: auto;
+        color: variables.$AdditionalColorText;
+    }
+}
+.show-more{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: variables.$AdditionalColorText;
+    cursor: pointer;
+    margin-top: 24px;
+
+    &.active{
+        svg{
+            transform: rotate(-180deg);
+        }
+    }
+}
+.fixed-btn {
+    position: fixed;
+    width: 100vw;
+    left: 50%;
+    bottom: 50%;
+    transform: translate(-50%, -50%);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    z-index: 50;
+    background: rgba(255, 255, 255, 0.7);
+    box-shadow: 0px -2px 8.4px 0px #142C6212;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.fixed-btn.hidden {
+    opacity: 0;
+    transform: translateX(-50%) translateY(20px);
+    pointer-events: none;
+}
+
+
+@media (max-width: 768px) {
+    .card{
+        padding: 43px 0;
+    }
+    .insurance-condition{
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+    .insurance-condition__value .form-check-label{
+        border-radius: 12px;
+    }
+    .insurance-risks,
+    .insurance-payments,
+    .insurance-card__bottom {
+        table {
+            tr{
+                flex-direction: column;
+
+
+                td{
+                    text-align: left;
+                    flex-direction: column;
+                    align-items: flex-start;
+                    border: none;
+
+
+                    &:first-child{
+                        border-radius: 12px;
+                        background: #E7E9F5;
+                    }
+
+                    h4{
+                        display: block;
+                        font-size: 14px;
+                        margin-bottom: 8px;
+                    }
+                }
+
+
+
+                &:first-child{
+                    display: none;
+                }
+            }
+        }
+    }
+    .insurance-payments__details{
+        border: none;
+        border-radius: 0;
+    }
+}
+@media (max-width: 576px) {
+    .insurance-conditions,
+    .insurance-risks{
+        h4{
+            font-size: 16px;
+        }
+    }
+
+    .fixed-btn{
+        background: #ECF1F7;
+
+
+    }
+}
